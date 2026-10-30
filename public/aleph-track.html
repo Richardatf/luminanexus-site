@@ -1,615 +1,277 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Aleph Track Workbook | Ivrit HaOr</title>
-
-    <style>
-      :root {
-        --ink: #102044;
-        --muted: #5b6680;
-        --blue: #1f5fbf;
-        --gold: #d9a441;
-        --cream: #fff8e8;
-        --soft: #f5f8ff;
-        --line: #dfe7f5;
-        --green: #4f8f4f;
-      }
-
-      * {
-        box-sizing: border-box;
-      }
-
-      html {
-        scroll-behavior: smooth;
-      }
-
-      body {
-        margin: 0;
-        font-family: Georgia, "Times New Roman", serif;
-        color: var(--ink);
-        background: linear-gradient(180deg, #fffdf6 0%, #f3f7ff 100%);
-        line-height: 1.65;
-      }
-
-      header {
-        background: radial-gradient(
-          circle at top left,
-          #fff3bf,
-          #eaf2ff 50%,
-          #ffffff 100%
-        );
-        border-bottom: 1px solid var(--line);
-        padding: 3rem 1.25rem 2.5rem;
-        text-align: center;
-      }
-
-      main {
-        width: min(980px, 92vw);
-        margin: 0 auto;
-        padding: 2rem 0 4rem;
-      }
-
-      nav {
-        width: min(980px, 92vw);
-        margin: 0 auto;
-        padding: 1rem 0;
-        display: flex;
-        gap: 1rem;
-        flex-wrap: wrap;
-        justify-content: center;
-      }
-
-      nav a,
-      .button {
-        display: inline-block;
-        text-decoration: none;
-        color: #ffffff;
-        background: var(--blue);
-        padding: 0.75rem 1rem;
-        border-radius: 999px;
-        font-family: Arial, sans-serif;
-        font-weight: 700;
-        font-size: 0.95rem;
-      }
-
-      nav a.secondary,
-      .button.secondary {
-        background: #ffffff;
-        color: var(--blue);
-        border: 1px solid var(--line);
-      }
-
-      h1,
-      h2,
-      h3 {
-        line-height: 1.18;
-      }
-
-      h1 {
-        font-size: clamp(2.3rem, 6vw, 4.4rem);
-        margin: 0.35rem 0;
-      }
-
-      h2 {
-        margin-top: 2.5rem;
-        padding-top: 1.2rem;
-        border-top: 3px solid var(--gold);
-        font-size: clamp(1.7rem, 4vw, 2.55rem);
-      }
-
-      h3 {
-        font-size: 1.35rem;
-        margin-top: 1.8rem;
-      }
-
-      p,
-      li {
-        font-size: 1.08rem;
-      }
-
-      ul,
-      ol {
-        padding-left: 1.4rem;
-      }
-
-      li {
-        margin: 0.45rem 0;
-      }
-
-      .eyebrow {
-        font-family: Arial, sans-serif;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        color: var(--blue);
-        font-weight: 800;
-        font-size: 0.86rem;
-      }
-
-      .subtitle {
-        color: var(--muted);
-        font-size: 1.25rem;
-        max-width: 760px;
-        margin: 0.6rem auto 0;
-      }
-
-      .card,
-      .lesson-card {
-        background: rgba(255, 255, 255, 0.9);
-        border: 1px solid var(--line);
-        border-radius: 22px;
-        padding: 1.35rem;
-        margin: 1.25rem 0;
-        box-shadow: 0 16px 40px rgba(31, 95, 191, 0.08);
-      }
-
-      .principle {
-        background: var(--cream);
-        border-left: 8px solid var(--gold);
-        padding: 1.25rem 1.4rem;
-        font-size: 1.32rem;
-        font-weight: 700;
-      }
-
-      .status {
-        background: #f2fff3;
-        border-left: 8px solid var(--green);
-        padding: 1rem 1.25rem;
-        border-radius: 16px;
-      }
-
-      .toc {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-        gap: 0.8rem;
-        margin: 1.25rem 0 2rem;
-      }
-
-      .toc a {
-        display: block;
-        background: #ffffff;
-        border: 1px solid var(--line);
-        border-radius: 14px;
-        padding: 0.85rem 1rem;
-        color: var(--blue);
-        text-decoration: none;
-        font-family: Arial, sans-serif;
-        font-weight: 700;
-      }
-
-      .hebrew {
-        direction: rtl;
-        font-family: "Times New Roman", "Frank Ruehl", serif;
-        font-size: 2.5rem;
-        letter-spacing: 0.08em;
-        margin: 0.75rem 0;
-      }
-
-      .hebrew-large {
-        direction: rtl;
-        font-family: "Times New Roman", "Frank Ruehl", serif;
-        font-size: clamp(3rem, 10vw, 6rem);
-        letter-spacing: 0.08em;
-        text-align: center;
-        margin: 1rem 0;
-      }
-
-      .practice-line {
-        border-bottom: 2px solid #c8d2e4;
-        min-height: 2.2rem;
-        margin: 0.8rem 0 1.2rem;
-      }
-
-      .answer-blank {
-        display: inline-block;
-        min-width: 14rem;
-        border-bottom: 2px solid #9aa9c4;
-      }
-
-      .note {
-        color: var(--muted);
-        font-family: Arial, sans-serif;
-        font-size: 0.98rem;
-      }
-
-      .lesson-meta {
-        font-family: Arial, sans-serif;
-        color: var(--muted);
-        font-weight: 700;
-      }
-
-      footer {
-        text-align: center;
-        padding: 2rem 1rem;
-        color: var(--muted);
-        border-top: 1px solid var(--line);
-        background: #ffffff;
-      }
-    </style>
-  </head>
-
-  <body>
-    <header>
-      <p class="eyebrow">Ivrit HaOr</p>
-      <h1>Aleph Track Student Workbook</h1>
-      <p class="subtitle">
-        First Beginning<br />
-        Hebrew for Every Grade, Every Beginning<br />
-        LuminaNexus Foundation
-      </p>
-    </header>
-
-    <nav aria-label="Aleph Track navigation">
-      <a href="/">Back to LuminaNexus</a>
-      <a class="secondary" href="/teacher-guide.html">Teacher Guide</a>
-      <a class="secondary" href="/bet-track.html">Bet Track</a>
-      <a class="secondary" href="/gimel-track.html">Gimel Track</a>
-      <a class="secondary" href="#lessons">Lessons</a>
-    </nav>
-
-    <main>
-      <section class="card">
-        <p class="status">
-          <strong>Living curriculum status:</strong> This Aleph Track page is
-          being updated as the student workbook grows. Lessons, illustrations,
-          worksheets, and teacher notes may be revised during the pilot phase.
-        </p>
-
-        <p class="principle">
-          No student is late to Hebrew. Every letter is a beginning.
-        </p>
-
-        <p>
-          Aleph Track is the first doorway into Ivrit HaOr. It is designed for
-          students who are new to Hebrew, students who need letter confidence,
-          and students who benefit from a gentle beginning before moving into
-          vowels, syllables, and decoding.
-        </p>
-      </section>
-
-      <section id="contents">
-        <h2>Contents</h2>
-
-        <div class="toc">
-          <a href="#beginning">My Hebrew Beginning</a>
-          <a href="#lesson-1">Lesson 1 — Opening the Hebrew Doorway</a>
-          <a href="#lesson-2">Lesson 2 — Hebrew Letters Are Not English Letters</a>
-          <a href="#lesson-3">Lesson 3 — Aleph and Ayin</a>
-          <a href="#lesson-4">Lesson 4 — Bet and Vet</a>
-          <a href="#coming-next">Coming Next</a>
-        </div>
-      </section>
-
-      <section id="beginning">
-        <h2>My Hebrew Beginning</h2>
-
-        <p>
-          Hebrew is new to my eyes. That is okay. Every student begins
-          somewhere. Every letter is a beginning.
-        </p>
-
-        <p>In this workbook, I will learn to:</p>
-
-        <ul>
-          <li>see Hebrew letters</li>
-          <li>follow Hebrew from right to left</li>
-          <li>trace letters carefully</li>
-          <li>find letters inside words</li>
-          <li>notice small marks</li>
-          <li>ask good questions</li>
-          <li>grow with courage</li>
-        </ul>
-
-        <p>
-          I do not have to know everything today. I begin with one step. One
-          letter. One doorway. One little light.
-        </p>
-      </section>
-
-      <section id="lessons">
-        <h2>Current Aleph Track Lessons</h2>
-      </section>
-
-      <section id="lesson-1" class="lesson-card">
-        <p class="lesson-meta">Lesson 1</p>
-        <h2>Opening the Hebrew Doorway</h2>
-        <h3>Hebrew Begins on the Right</h3>
-
-        <p><strong>Big Idea</strong></p>
-        <p>Hebrew begins on the right side of the page.</p>
-
-        <p>Look at the arrow.</p>
-        <p class="hebrew">←</p>
-
-        <p>Hebrew moves this way.</p>
-
-        <p><strong>Teacher says:</strong></p>
-        <p>
-          “When we read Hebrew, our eyes begin on the right and move toward the
-          left.”
-        </p>
-
-        <p><strong>Student says:</strong></p>
-        <p>“Hebrew begins on the right.”</p>
-
-        <h3>Point and Say</h3>
-        <p>Point to the right side of the page.</p>
-        <p>Say: “This is where Hebrew begins.”</p>
-        <p>
-          Now move your finger slowly across the page from right to left.
-        </p>
-
-        <h3>Practice the Hebrew Direction</h3>
-        <p>Use your finger first. Then use your pencil.</p>
-
-        <p><strong>Start here:</strong></p>
-        <p>RIGHT SIDE ← ← ← ← LEFT SIDE</p>
-
-        <p><strong>Trace the arrows:</strong></p>
-        <p>← ← ← ← ←</p>
-
-        <h3>Circle the Starting Side</h3>
-        <p>Circle the side where Hebrew begins.</p>
-        <p>LEFT SIDE &nbsp;&nbsp;&nbsp; RIGHT SIDE</p>
-
-        <h3>Teacher Question</h3>
-        <p>Where do your Hebrew eyes begin?</p>
-
-        <h3>Student Answer</h3>
-        <p>
-          My Hebrew eyes begin on the
-          <span class="answer-blank"></span> side.
-        </p>
-
-        <h3>Confidence Check</h3>
-        <p>Color one light.</p>
-        <ul>
-          <li>○ I am still learning.</li>
-          <li>○ I can point to the right side.</li>
-          <li>○ I can show the Hebrew direction.</li>
-        </ul>
-
-        <h3>Chavruta Question</h3>
-        <p>Ask Chavruta or your teacher:</p>
-        <p>“Which side does Hebrew begin on?”</p>
-
-        <h3>Closing Sentence</h3>
-        <p>Today I opened the Hebrew doorway.</p>
-      </section>
-
-      <section id="lesson-2" class="lesson-card">
-        <p class="lesson-meta">Lesson 2</p>
-        <h2>Hebrew Letters Are Not English Letters</h2>
-
-        <p><strong>Big Idea</strong></p>
-        <p>
-          Hebrew letters do not look like English letters. That is okay. English
-          has its own letter shapes. Hebrew has its own letter shapes too.
-        </p>
-
-        <p>
-          We do not need Hebrew letters to look like A, B, or C. We only need to
-          look carefully and learn them one by one.
-        </p>
-
-        <p><strong>Teacher says:</strong></p>
-        <p>
-          “Hebrew is its own language. Its letters have their own beautiful
-          shapes.”
-        </p>
-
-        <p><strong>Student says:</strong></p>
-        <p>“Hebrew letters are different, and I can learn them.”</p>
-
-        <h3>Look and Notice</h3>
-        <p>English letters look one way.</p>
-        <p>A B C</p>
-
-        <p>Hebrew letters look another way.</p>
-        <p class="hebrew">א ב ע</p>
-
-        <p>Both are real letters. Both are good to learn. They are not the same.</p>
-
-        <h3>Careful Looking</h3>
-        <p>Look at these Hebrew letters:</p>
-        <p class="hebrew">א ב ג ע</p>
-
-        <p>They may be new to your eyes. That is okay.</p>
-
-        <h3>Circle the Hebrew Letters</h3>
-        <p>Circle the letters that are Hebrew:</p>
-        <p class="hebrew">A ג B א C ד ב</p>
-
-        <h3>Teacher Question</h3>
-        <p>Do Hebrew letters look exactly like English letters?</p>
-
-        <h3>Student Answer</h3>
-        <p>Yes / No</p>
-
-        <h3>I Can Say</h3>
-        <p>“Hebrew letters have their own shapes.”</p>
-
-        <h3>Confidence Check</h3>
-        <ul>
-          <li>○ I am still noticing.</li>
-          <li>○ I can find Hebrew letters.</li>
-          <li>○ I can tell Hebrew and English apart.</li>
-        </ul>
-
-        <h3>Chavruta Question</h3>
-        <p>Ask Chavruta or your teacher:</p>
-        <p>“How are Hebrew letters different from English letters?”</p>
-
-        <h3>Closing Sentence</h3>
-        <p>Today I learned that Hebrew letters have their own shapes.</p>
-      </section>
-
-      <section id="lesson-3" class="lesson-card">
-        <p class="lesson-meta">Lesson 3</p>
-        <h2>Aleph and Ayin</h2>
-        <h3>The Quiet Letters</h3>
-
-        <p><strong>Big Idea</strong></p>
-        <p>
-          Aleph and Ayin are Hebrew letters. These letters are special. They are
-          often quiet letters. That means they do not usually make a strong
-          sound by themselves. They help carry the vowel sound.
-        </p>
-
-        <p>Aleph is:</p>
-        <p class="hebrew-large">א</p>
-
-        <p>Ayin is:</p>
-        <p class="hebrew-large">ע</p>
-
-        <p><strong>Teacher says:</strong></p>
-        <p>
-          “Aleph and Ayin are quiet letters. Quiet does not mean unimportant.”
-        </p>
-
-        <p><strong>Student says:</strong></p>
-        <p>“Aleph and Ayin are quiet letters.”</p>
-
-        <h3>Look and Notice</h3>
-        <p>Look at Aleph. Look at Ayin. They are not the same.</p>
-        <p>Aleph looks one way. Ayin looks another way.</p>
-
-        <h3>Circle the Aleph</h3>
-        <p>Circle every Aleph.</p>
-        <p class="hebrew">א ע א ב א</p>
-
-        <h3>Circle the Ayin</h3>
-        <p>Circle every Ayin.</p>
-        <p class="hebrew">ע א ע ב ע</p>
-
-        <h3>Trace Aleph</h3>
-        <p>Trace the Aleph letters.</p>
-        <p class="hebrew">א א א</p>
-
-        <h3>Trace Ayin</h3>
-        <p>Trace the Ayin letters.</p>
-        <p class="hebrew">ע ע ע</p>
-
-        <h3>Same or Different?</h3>
-        <p>Put a check mark if they are the same.</p>
-        <ul>
-          <li>א א ______</li>
-          <li>ע ע ______</li>
-          <li>א ע ______</li>
-          <li>ע א ______</li>
-        </ul>
-
-        <h3>Teacher Question</h3>
-        <p>Do Aleph and Ayin look the same?</p>
-
-        <h3>Student Answer</h3>
-        <p>Yes / No</p>
-
-        <h3>Chavruta Question</h3>
-        <p>Ask Chavruta or your teacher:</p>
-        <p>“What is the difference between Aleph and Ayin?”</p>
-
-        <h3>Closing Sentence</h3>
-        <p>Today I learned Aleph and Ayin.</p>
-      </section>
-
-      <section id="lesson-4" class="lesson-card">
-        <p class="lesson-meta">Lesson 4</p>
-        <h2>Bet and Vet</h2>
-        <h3>The Dot Helps Us See</h3>
-
-        <p><strong>Big Idea</strong></p>
-        <p>
-          Bet and Vet look almost the same. Bet has a dot. Vet has no dot. The
-          dot helps us know which letter we are seeing.
-        </p>
-
-        <p>Bet is:</p>
-        <p class="hebrew-large">בּ</p>
-
-        <p>Vet is:</p>
-        <p class="hebrew-large">ב</p>
-
-        <p><strong>Teacher says:</strong></p>
-        <p>
-          “Bet and Vet have the same shape. The dot helps us tell them apart.”
-        </p>
-
-        <p><strong>Student says:</strong></p>
-        <p>“The dot helps me see Bet.”</p>
-
-        <h3>Look and Notice</h3>
-        <p>
-          Look at Bet. Look at Vet. They have the same letter shape. Bet has a
-          dot inside. Vet has an empty space inside.
-        </p>
-
-        <p>Bet has the ball. Vet has the void.</p>
-
-        <h3>Point and Say</h3>
-        <p>Point to Bet. Say: “Bet.”</p>
-        <p>Point to the dot. Say: “Dot.”</p>
-        <p>Point to Vet. Say: “Vet.”</p>
-        <p>Now say: “Bet has a dot. Vet does not.”</p>
-
-        <h3>Circle the Bet</h3>
-        <p>Circle every Bet.</p>
-        <p class="hebrew">בּ ב בּ א בּ</p>
-
-        <h3>Circle the Vet</h3>
-        <p>Circle every Vet.</p>
-        <p class="hebrew">ב בּ ע ב ב</p>
-
-        <h3>Teacher Question</h3>
-        <p>How can you tell Bet and Vet apart?</p>
-
-        <h3>Student Answer</h3>
-        <p>Bet has a <span class="answer-blank"></span>.</p>
-        <p>Vet has no <span class="answer-blank"></span>.</p>
-
-        <h3>I Can Say</h3>
-        <p>“Bet has a dot. Vet has no dot.”</p>
-
-        <h3>Confidence Check</h3>
-        <ul>
-          <li>○ I am still learning.</li>
-          <li>○ I can find the dot.</li>
-          <li>○ I can tell Bet and Vet apart.</li>
-        </ul>
-
-        <h3>Chavruta Question</h3>
-        <p>Ask Chavruta or your teacher:</p>
-        <p>“How are Bet and Vet different?”</p>
-
-        <h3>Closing Sentence</h3>
-        <p>Today I learned that Bet has a dot and Vet has no dot.</p>
-      </section>
-
-      <section id="coming-next" class="card">
-        <h2>Coming Next</h2>
-
-        <p>
-          This Aleph Track page will continue to grow as the workbook expands.
-          Upcoming lessons may include Mem and Final Mem, Shin and Sin, Lamed,
-          building toward Shalom, Vav, Yod, Hey, final forms, and simple Hebrew
-          words such as <span class="hebrew">אור</span>,
-          <span class="hebrew">שלום</span>, and
-          <span class="hebrew">בית</span>.
-        </p>
-
-        <p class="principle">
-          The track is a doorway, not a label. The beginning is not a weakness.
-        </p>
-
-        <p>
-          <a class="button" href="/">Return to LuminaNexus.org</a>
-        </p>
-      </section>
-    </main>
-
-    <footer>
-      © 2026 LuminaNexus Foundation. Hebrew for Every Grade, Every Beginning.
-    </footer>
-  </body>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aleph Track | Ivrit HaOr</title>
+  <meta name="description" content="Ivrit HaOr Aleph Track: a gentle, visual beginning Hebrew curriculum from LuminaNexus Foundation." />
+  <style>
+    :root{
+      --ink:#102044; --muted:#5b6680; --blue:#1f5fbf; --blue2:#eaf2ff;
+      --gold:#d9a441; --cream:#fff8e8; --soft:#f6f9ff; --line:#dfe7f5;
+      --green:#3f7f4b; --rose:#fff1f4; --violet:#f3efff;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:linear-gradient(180deg,#fffdf7 0%,#f4f8ff 100%);line-height:1.6}
+    header{padding:3rem 1.25rem 2.35rem;text-align:center;background:radial-gradient(circle at top left,#fff2b9,#e8f2ff 52%,#fff 100%);border-bottom:1px solid var(--line)}
+    main,nav{width:min(1080px,92vw);margin:0 auto}
+    nav{padding:1rem 0;display:flex;gap:.7rem;flex-wrap:wrap;justify-content:center;position:sticky;top:0;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);z-index:5;border-bottom:1px solid var(--line)}
+    nav a,.button,button{appearance:none;border:0;display:inline-block;text-decoration:none;background:var(--blue);color:#fff;padding:.72rem 1rem;border-radius:999px;font-weight:800;cursor:pointer}
+    nav a.secondary,.button.secondary{background:#fff;color:var(--blue);border:1px solid var(--line)}
+    main{padding:1.4rem 0 4rem}
+    h1,h2,h3{line-height:1.15}
+    h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.5rem,7vw,4.8rem);margin:.2rem 0}
+    h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.7rem,4vw,2.5rem)}
+    h3{font-size:1.18rem;margin:.25rem 0 .5rem}
+    .eyebrow{letter-spacing:.13em;text-transform:uppercase;color:var(--blue);font-weight:900;font-size:.84rem}
+    .subtitle{max-width:760px;margin:.7rem auto 0;color:var(--muted);font-size:1.14rem}
+    .card,.lesson{background:rgba(255,255,255,.95);border:1px solid var(--line);border-radius:24px;padding:1.35rem;margin:1.2rem 0;box-shadow:0 14px 34px rgba(31,95,191,.08)}
+    .principle{background:var(--cream);border-left:7px solid var(--gold);padding:1rem 1.2rem;border-radius:14px;font-family:Georgia,"Times New Roman",serif;font-size:1.25rem;font-weight:700}
+    .rule{background:#effbf1;border-left:7px solid var(--green);padding:1rem 1.2rem;border-radius:14px;font-weight:800}
+    .welcome-grid,.lesson-grid,.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+    .mini,.page{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:1rem}
+    .page{min-height:230px;position:relative}
+    .page-number{font-size:.76rem;text-transform:uppercase;letter-spacing:.08em;font-weight:900;color:var(--blue)}
+    .hebrew,.hebrew-large,.hebrew-row{direction:rtl;font-family:"Frank Ruhl Libre","Frank Ruehl CLM","Noto Serif Hebrew","Times New Roman",serif}
+    .hebrew{font-size:2.3rem}
+    .hebrew-large{font-size:clamp(4rem,12vw,7rem);text-align:center;line-height:1;margin:.7rem 0}
+    .hebrew-row{font-size:2.15rem;line-height:1.65;text-align:center}
+    .mnemonic{text-align:center;font-size:3.8rem;line-height:1;margin:.5rem 0}
+    .sound{text-align:center;font-weight:900;color:var(--blue);font-size:1.12rem}
+    .trace{font-family:"Frank Ruhl Libre","Noto Serif Hebrew","Times New Roman",serif;direction:rtl;text-align:center;font-size:2.8rem;letter-spacing:.35em;color:#9aa9c4}
+    .practice{background:#fff;border:2px dashed #cad6ec;border-radius:14px;padding:.8rem;margin:.6rem 0}
+    .match{display:grid;grid-template-columns:1fr 1fr;gap:.45rem 1rem}
+    .badge{display:inline-block;padding:.3rem .65rem;border-radius:999px;background:var(--blue2);color:var(--blue);font-weight:900;font-size:.82rem}
+    .vowel{background:var(--violet);border:1px solid #d9cef7}
+    .lookalike{background:var(--rose);border:1px solid #f2ccd5}
+    .toc a{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:.85rem 1rem;color:var(--blue);text-decoration:none;font-weight:800}
+    table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden}
+    th,td{padding:.7rem;border-bottom:1px solid var(--line);vertical-align:top}
+    th{text-align:left;background:var(--blue2)}
+    .note{color:var(--muted);font-size:.94rem}
+    .celebrate{font-weight:900;color:var(--green);font-size:1.1rem}
+    footer{text-align:center;color:var(--muted);padding:2rem 1rem;border-top:1px solid var(--line);background:#fff}
+    @media (max-width:620px){nav{position:static}.lesson-grid{grid-template-columns:1fr}.match{grid-template-columns:1fr}}
+    @media print{
+      body{background:#fff}
+      nav,.no-print{display:none!important}
+      main{width:100%;padding:0}
+      .card{box-shadow:none;break-inside:avoid}
+      .lesson{box-shadow:none;border:0;padding:0;margin:0;break-before:page}
+      .lesson-grid{display:block}
+      .page{break-after:page;min-height:9.2in;border:0;border-radius:0;padding:.55in}
+      .page:last-child{break-after:auto}
+      header{break-after:page}
+      a{color:inherit;text-decoration:none}
+    }
+  </style>
+</head>
+<body>
+<header>
+  <p class="eyebrow">Ivrit HaOr · Hebrew of Light</p>
+  <h1>Aleph Track</h1>
+  <p class="subtitle">A gentle, visual first beginning in Hebrew letters, vowel marks, and confident decoding.</p>
+</header>
+
+<nav aria-label="Aleph Track navigation">
+  <a href="/">LuminaNexus</a>
+  <a class="secondary" href="/teacher-guide.html">Teacher Guide</a>
+  <a class="secondary" href="/bet-track.html">Bet Track</a>
+  <a class="secondary" href="#scope">Scope &amp; Sequence</a>
+  <button type="button" onclick="window.print()">Print / Save as PDF</button>
+</nav>
+
+<main>
+  <section class="card">
+    <p class="principle">No student is late to Hebrew. Every letter is a beginning.</p>
+    <p>Aleph Track is for a true beginner: a child who may know no Hebrew at all, or who needs to rebuild confidence from the ground up. We begin with what the eyes can see, what the mouth can say, and what the hand can trace. Then we build carefully.</p>
+    <p class="rule">Aleph Track rule: a vowel is always taught before it appears in independent student practice.</p>
+  </section>
+
+  <section class="card" id="welcome">
+    <h2>Welcome to Hebrew</h2>
+    <div class="welcome-grid">
+      <div class="mini"><span class="badge">Direction</span><h3>Hebrew begins on the right</h3><div class="hebrew-row">← ← ←</div><p>Put your finger on the right side. Move toward the left.</p></div>
+      <div class="mini"><span class="badge">Shapes</span><h3>Hebrew has its own letters</h3><div class="hebrew-row">א ב ג ד ה</div><p>They do not need to look like A, B, C. We learn their shapes one at a time.</p></div>
+      <div class="mini"><span class="badge">Small marks</span><h3>Dots matter</h3><div class="hebrew-row">בּ ב &nbsp; שׁ שׂ</div><p>A tiny dot can change what we say. We slow down and look closely.</p></div>
+      <div class="mini"><span class="badge">Courage</span><h3>New is allowed</h3><p>You do not have to know everything today. One letter is enough for a beginning.</p></div>
+    </div>
+  </section>
+
+  <section class="card" id="scope">
+    <h2>Aleph Track Scope &amp; Sequence</h2>
+    <p class="note">Recognition comes first. Decoding grows only from letters and vowels already introduced.</p>
+    <table>
+      <thead><tr><th>Lesson</th><th>New focus</th><th>Vowel status</th><th>Visual anchor</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>א Aleph · ע Ayin</td><td>No independent vowel reading yet</td><td>Two quiet carriers</td></tr>
+        <tr><td>2</td><td>בּ Bet · ב Vet</td><td>Still recognition first</td><td>Dot = /b/; no dot = /v/</td></tr>
+        <tr><td>3</td><td>מ Mem + Segol</td><td>Teach ֶ before practice</td><td>Mem = mound</td></tr>
+        <tr><td>4</td><td>ט Tet · ר Resh</td><td>Segol cumulative</td><td>Tet = tear; Resh = round</td></tr>
+        <tr><td>5</td><td>ד Dalet + Cholam</td><td>Teach ֹ before practice</td><td>Dalet = dent</td></tr>
+        <tr><td>6</td><td>ח Chet · ה Hei</td><td>Segol + Cholam</td><td>Chet = hole; Hei = chuppah/opening</td></tr>
+        <tr><td>7</td><td>ו Vav</td><td>Teach Vav + Cholam וֹ</td><td>Vav = hook/connector</td></tr>
+        <tr><td>8</td><td>שׁ Shin · ל Lamed · י Yud</td><td>Teach Hiriq ִ before practice</td><td>Three strong shapes</td></tr>
+        <tr><td>9</td><td>נ Nun · ג Gimel</td><td>Segol + Cholam + Hiriq</td><td>Look-alike comparison</td></tr>
+        <tr><td>10</td><td>ס Samech · שׂ Sin</td><td>Cumulative</td><td>Samech = circle</td></tr>
+        <tr><td>11</td><td>ת Tav</td><td>Teach Kubbutz ֻ</td><td>Tav has a toe</td></tr>
+        <tr><td>12</td><td>Shuruk וּ</td><td>Teach /u/ with Vav-dot</td><td>Dot in Vav = “ooo”</td></tr>
+        <tr><td>13</td><td>פּ Peh</td><td>Cumulative</td><td>Peh = mouth</td></tr>
+        <tr><td>14</td><td>צ Tzadi</td><td>Cumulative</td><td>Pizza → Tzadi</td></tr>
+        <tr><td>15</td><td>ק Qof</td><td>Cumulative</td><td>Qof = key</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>Lessons</h2>
+    <div class="toc">
+      <a href="#lesson-1">1 · Aleph &amp; Ayin</a><a href="#lesson-2">2 · Bet &amp; Vet</a><a href="#lesson-3">3 · Mem + Segol</a>
+      <a href="#lesson-4">4 · Tet &amp; Resh</a><a href="#lesson-5">5 · Dalet + Cholam</a><a href="#lesson-6">6 · Chet &amp; Hei</a>
+      <a href="#lesson-7">7 · Vav</a><a href="#lesson-8">8 · Shin, Lamed &amp; Yud</a><a href="#lesson-9">9 · Nun &amp; Gimel</a>
+      <a href="#lesson-10">10 · Samech &amp; Sin</a><a href="#lesson-11">11 · Tav + Kubbutz</a><a href="#lesson-12">12 · Shuruk</a>
+      <a href="#lesson-13">13 · Peh</a><a href="#lesson-14">14 · Tzadi</a><a href="#lesson-15">15 · Qof</a>
+    </div>
+  </section>
+
+  <section class="lesson" id="lesson-1"><p class="eyebrow">Lesson 1</p><h2>Meet Aleph and Ayin</h2><div class="lesson-grid">
+    <article class="page"><p class="page-number">Page 1 · Meet the letters</p><div class="hebrew-large">א &nbsp; ע</div><p class="sound">Aleph · Ayin</p><p>In modern Hebrew, these letters are often quiet. Watch the vowel marks around them later; those marks help tell us what sound to say.</p></article>
+    <article class="page"><p class="page-number">Page 2 · Look closely</p><h3>Trace with your finger</h3><div class="trace">א א א א</div><div class="trace">ע ע ע ע</div><p>Which one has the more open, rounded shape? Which one looks crossed?</p></article>
+    <article class="page lookalike"><p class="page-number">Page 3 · Don't mix me up</p><div class="hebrew-row">א ע א ע ע א</div><p>Circle every <strong>א</strong>. Put a tiny star under every <strong>ע</strong>.</p></article>
+    <article class="page"><p class="page-number">Page 4 · Sound lab</p><p>No vowel reading yet. Today the goal is <strong>recognition</strong>.</p><div class="practice hebrew-row">א &nbsp; ע &nbsp; א &nbsp; א &nbsp; ע</div><p>Point and name each letter.</p></article>
+    <article class="page"><p class="page-number">Page 5 · Matchy Matchy</p><div class="match"><div>א</div><div>Aleph</div><div>ע</div><div>Ayin</div></div><p>Draw a line from each Hebrew letter to its name.</p></article>
+    <article class="page"><p class="page-number">Page 6 · I know Hebrew letters!</p><div class="hebrew-row">ע א ע א</div><p>Read the <em>names</em> from right to left.</p><p class="celebrate">I can find Aleph and Ayin. ✨</p></article>
+  </div></section>
+
+  <section class="lesson" id="lesson-2"><p class="eyebrow">Lesson 2</p><h2>Bet and Vet: One Dot Changes the Sound</h2><div class="lesson-grid">
+    <article class="page"><p class="page-number">Page 1 · Meet the letters</p><div class="hebrew-large">בּ &nbsp; ב</div><p class="sound">בּ = /b/ &nbsp;&nbsp; ב = /v/</p><p>Same basic letter shape. The dot inside changes the sound.</p></article>
+    <article class="page"><p class="page-number">Page 2 · Look closely</p><div class="trace">בּ בּ בּ</div><div class="trace">ב ב ב</div><p>Touch the dot in each Bet. Point to each Vet with no dot.</p></article>
+    <article class="page lookalike"><p class="page-number">Page 3 · Dot detective</p><div class="hebrew-row">ב בּ בּ ב בּ ב</div><p>Circle every /b/. Underline every /v/.</p></article>
+    <article class="page"><p class="page-number">Page 4 · Sound lab</p><div class="practice hebrew-row">בּ &nbsp; ב &nbsp; בּ &nbsp; ב</div><p>Say only the consonant sound. No vowel marks yet.</p></article>
+    <article class="page"><p class="page-number">Page 5 · Matchy Matchy</p><div class="match"><div>בּ</div><div>Bet — /b/</div><div>ב</div><div>Vet — /v/</div></div></article>
+    <article class="page"><p class="page-number">Page 6 · I know the difference!</p><div class="hebrew-row">א בּ ע ב</div><p>Name the letters from right to left.</p><p class="celebrate">Tiny dots can carry big information. ✨</p></article>
+  </div></section>
+
+  <section class="lesson" id="lesson-3"><p class="eyebrow">Lesson 3</p><h2>Mem and the Segol Vowel</h2><div class="lesson-grid">
+    <article class="page"><p class="page-number">Page 1 · Meet Mem</p><div class="mnemonic">⛰️</div><div class="hebrew-large">מ</div><p class="sound">Mem = /m/ · Think “mound.”</p></article>
+    <article class="page vowel"><p class="page-number">Page 2 · Meet the vowel first</p><div class="hebrew-large">ֶ</div><p class="sound">Segol = “eh”</p><p>Three dots under the letter. Say: <strong>eh</strong>.</p><div class="hebrew-row">אֶ &nbsp; מֶ &nbsp; בֶּ</div></article>
+    <article class="page"><p class="page-number">Page 3 · Look closely</p><div class="trace">מ מ מ מ</div><p>Circle Mem:</p><div class="hebrew-row">מ א ב מ ע מ</div></article>
+    <article class="page"><p class="page-number">Page 4 · Sound lab</p><div class="practice hebrew-row">מֶ &nbsp; בֶּ &nbsp; אֶ &nbsp; בֶ</div><p>Only Segol appears here because Segol has now been taught.</p></article>
+    <article class="page"><p class="page-number">Page 5 · Matchy Matchy</p><div class="match"><div>מ</div><div>/m/</div><div>ֶ</div><div>eh</div><div>בֶּ</div><div>beh</div><div>מֶ</div><div>meh</div></div></article>
+    <article class="page"><p class="page-number">Page 6 · I can decode!</p><div class="hebrew-row">מֶ בֶּ אֶ בֶ</div><p>Move from right to left. Say the consonant + vowel together.</p><p class="celebrate">My first vowel belongs to me now. ✨</p></article>
+  </div></section>
+
+  <section class="lesson" id="lesson-4"><p class="eyebrow">Lesson 4</p><h2>Tet and Resh</h2><div class="lesson-grid">
+    <article class="page"><p class="page-number">Page 1 · Meet the letters</p><div class="mnemonic">💧 &nbsp; ⭕</div><div class="hebrew-large">ט &nbsp; ר</div><p class="sound">Tet = /t/ · “tear” &nbsp;&nbsp; Resh = /r/ · “round”</p></article>
+    <article class="page"><p class="page-number">Page 2 · Look closely</p><div class="trace">ט ט ט &nbsp; ר ר ר</div><p>Trace. Then air-write each letter.</p></article>
+    <article class="page lookalike"><p class="page-number">Page 3 · Letter hunt</p><div class="hebrew-row">ר ט מ ר בּ ט ע</div><p>Circle Tet. Box Resh.</p></article>
+    <article class="page"><p class="page-number">Page 4 · Sound lab</p><div class="practice hebrew-row">טֶ &nbsp; רֶ &nbsp; מֶ &nbsp; בֶּ</div><p>Segol is our only reading vowel so far.</p></article>
+    <article class="page"><p class="page-number">Page 5 · Matchy Matchy</p><div class="match"><div>ט</div><div>/t/</div><div>ר</div><div>/r/</div><div>טֶ</div><div>teh</div><div>רֶ</div><div>reh</div></div></article>
+    <article class="page"><p class="page-number">Page 6 · Read the row</p><div class="hebrew-row">רֶ טֶ מֶ בֶּ</div><p class="celebrate">I am reading letter + vowel combinations. ✨</p></article>
+  </div></section>
+
+  <section class="lesson" id="lesson-5"><p class="eyebrow">Lesson 5</p><h2>Dalet and the Cholam Vowel</h2><div class="lesson-grid">
+    <article class="page"><p class="page-number">Page 1 · Meet Dalet</p><div class="mnemonic">↘️</div><div class="hebrew-large">ד</div><p class="sound">Dalet = /d/ · Notice the little “dent.”</p></article>
+    <article class="page vowel"><p class="page-number">Page 2 · Meet Cholam first</p><div class="hebrew-large">ֹ</div><p class="sound">Cholam = “oh”</p><p>The dot sits above. Say: <strong>oh</strong>.</p><div class="hebrew-row">דֹ &nbsp; מֹ &nbsp; רֹ</div></article>
+    <article class="page"><p class="page-number">Page 3 · Look closely</p><div class="trace">ד ד ד ד</div><div class="hebrew-row">ד ר ד ר</div><p>Circle Dalet. Resh is rounder; Dalet keeps its little corner/dent.</p></article>
+    <article class="page"><p class="page-number">Page 4 · Sound lab</p><div class="practice hebrew-row">דֹ &nbsp; דֶ &nbsp; מֹ &nbsp; רֶ &nbsp; טֹ</div><p>Now Segol and Cholam can mix because both have been taught.</p></article>
+    <article class="page"><p class="page-number">Page 5 · Matchy Matchy</p><div class="match"><div>ֶ</div><div>eh</div><div>ֹ</div><div>oh</div><div>דֶ</div><div>deh</div><div>דֹ</div><div>doh</div></div></article>
+    <article class="page"><p class="page-number">Page 6 · Vowel detective</p><div class="hebrew-row">מֹ דֶ רֹ טֶ</div><p>Point to each vowel before you read the syllable.</p><p class="celebrate">I can tell “eh” from “oh.” ✨</p></article>
+  </div></section>
+
+  <section class="lesson" id="lesson-6"><p class="eyebrow">Lesson 6</p><h2>Chet and Hei: Look Carefully</h2><div class="lesson-grid">
+    <article class="page"><p class="page-number">Page 1 · Meet the letters</p><div class="mnemonic">🕳️ &nbsp; ⛺</div><div class="hebrew-large">ח &nbsp; ה</div><p class="sound">Chet = throaty /kh/ · Hei = /h/</p></article>
+    <article class="page"><p class="page-number">Page 2 · Look closely</p><div class="trace">ח ח ח &nbsp; ה ה ה</div><p>Hei has an opening. Chet is closed across the top and sides.</p></article>
+    <article class="page lookalike"><p class="page-number">Page 3 · Don't mix me up</p><div class="hebrew-row">ה ח ה ח ד ה</div><p>Circle Hei. Box Chet. Notice that Dalet is also nearby in shape.</p></article>
+    <article class="page"><p class="page-number">Page 4 · Sound lab</p><div class="practice hebrew-row">חֶ &nbsp; הֹ &nbsp; הֶ &nbsp; חֹ &nbsp; דֶ</div></article>
+    <article class="page"><p class="page-number">Page 5 · Matchy Matchy</p><div class="match"><div>ח</div><div>/kh/</div><div>ה</div><div>/h/</div><div>חֹ</div><div>khoh</div><div>הֶ</div><div>heh</div></div></article>
+    <article class="page"><p class="page-number">Page 6 · Shape challenge</p><div class="hebrew-row">ח ה ד ר ח ה</div><p>Name each letter before reading any vowel.</p><p class="celebrate">Careful eyes make strong readers. ✨</p></article>
+  </div></section>
+
+  <section class="lesson" id="lesson-7"><p class="eyebrow">Lesson 7</p><h2>Vav: The Connector</h2><div class="lesson-grid">
+    <article class="page"><p class="page-number">Page 1 · Meet Vav</p><div class="mnemonic">🪝</div><div class="hebrew-large">ו</div><p class="sound">Vav can be a consonant and can also help carry vowel sounds.</p></article>
+    <article class="page"><p class="page-number">Page 2 · Look closely</p><div class="trace">ו ו ו ו</div><p>Vav is a slim vertical letter. Keep it distinct from Yud, which we will meet later.</p></article>
+    <article class="page vowel"><p class="page-number">Page 3 · Vav + Cholam</p><div class="hebrew-large">וֹ</div><p class="sound">וֹ = “oh”</p><p>The Cholam has already been taught; now we see it carried with Vav.</p></article>
+    <article class="page"><p class="page-number">Page 4 · Sound lab</p><div class="practice hebrew-row">וֹ &nbsp; מֹ &nbsp; דֶ &nbsp; רֹ &nbsp; הֶ</div></article>
+    <article class="page"><p class="page-number">Page 5 · Matchy Matchy</p><div class="match"><div>ו</div><div>Vav</div><div>וֹ</div><div>oh</div><div>ֹ</div><div>Cholam</div></div></article>
+    <article class="page"><p class="page-number">Page 6 · Read and point</p><div class="hebrew-row">וֹ דֹ מֶ הֹ</div><p class="celebrate">I can recognize Vav and Vav + Cholam. ✨</p></article>
+  </div></section>
+
+  <section class="lesson" id="lesson-8"><p class="eyebrow">Lesson 8</p><h2>Shin, Lamed, Yud — and Hiriq</h2><div class="lesson-grid">
+    <article class="page"><p class="page-number">Page 1 · Meet the letters</p><div class="hebrew-large">שׁ &nbsp; ל &nbsp; י</div><p class="sound">Shin = /sh/ · Lamed = /l/ · Yud = /y/</p></article>
+    <article class="page vowel"><p class="page-number">Page 2 · Meet Hiriq first</p><div class="hebrew-large">ִ</div><p class="sound">Hiriq = “ee”</p><p>One dot under the letter.</p><div class="hebrew-row">שִׁ &nbsp; לִ &nbsp; מִ</div></article>
+    <article class="page"><p class="page-number">Page 3 · Look closely</p><div class="trace">שׁ שׁ &nbsp; ל ל &nbsp; י י</div><p>Shin has three branches. Lamed reaches tall. Yud is small.</p></article>
+    <article class="page"><p class="page-number">Page 4 · Sound lab</p><div class="practice hebrew-row">שִׁ &nbsp; לֹ &nbsp; יֶ &nbsp; מִ &nbsp; דֹ</div><p>Hiriq joins the two vowels we already know.</p></article>
+    <article class="page"><p class="page-number">Page 5 · Matchy Matchy</p><div class="match"><div>שׁ</div><div>/sh/</div><div>ל</div><div>/l/</div><div>י</div><div>/y/</div><div>ִ</div><div>ee</div></div></article>
+    <article class="page"><p class="page-number">Page 6 · Read the mix</p><div class="hebrew-row">לִ שֹׁ מֶ יִ</div><p class="celebrate">Three vowels are now in my reading toolbox. ✨</p></article>
+  </div></section>
+
+  <section class="lesson" id="lesson-9"><p class="eyebrow">Lesson 9</p><h2>Nun and Gimel: Similar at First Glance</h2><div class="lesson-grid">
+    <article class="page"><p class="page-number">Page 1 · Meet the letters</p><div class="hebrew-large">נ &nbsp; ג</div><p class="sound">Nun = /n/ · Gimel = /g/</p></article>
+    <article class="page"><p class="page-number">Page 2 · Look closely</p><div class="trace">נ נ נ &nbsp; ג ג ג</div><p>Slow down and notice how each letter sits on the line.</p></article>
+    <article class="page lookalike"><p class="page-number">Page 3 · Don't mix me up</p><div class="hebrew-row">נ ג נ ג ג נ</div><p>Circle Nun. Put a dot <em>under</em> Gimel.</p></article>
+    <article class="page"><p class="page-number">Page 4 · Sound lab</p><div class="practice hebrew-row">נֶ &nbsp; גֹ &nbsp; נִ &nbsp; גֶ &nbsp; מֹ</div></article>
+    <article class="page"><p class="page-number">Page 5 · Matchy Matchy</p><div class="match"><div>נִ</div><div>nee</div><div>גֶ</div><div>geh</div><div>נֹ</div><div>noh</div></div></article>
+    <article class="page"><p class="page-number">Page 6 · Quick eyes</p><div class="hebrew-row">ג נ ל י נ ג</div><p>Name them from right to left without rushing.</p><p class="celebrate">Similar does not mean the same. ✨</p></article>
+  </div></section>
+
+  <section class="lesson" id="lesson-10"><p class="eyebrow">Lesson 10</p><h2>Samech and Sin: Two Ways to Hear /s/</h2><div class="lesson-grid">
+    <article class="page"><p class="page-number">Page 1 · Meet Samech</p><div class="mnemonic">⭕</div><div class="hebrew-large">ס</div><p class="sound">Samech = /s/ · Think “circle.”</p></article>
+    <article class="page"><p class="page-number">Page 2 · Meet Sin</p><div class="hebrew-large">שׂ</div><p class="sound">Sin = /s/</p><p>Same letter shape as Shin, but the dot is on the other side.</p></article>
+    <article class="page lookalike"><p class="page-number">Page 3 · Dot detective</p><div class="hebrew-row">שׁ שׂ שׂ שׁ ס שׂ</div><p>Circle every /s/. Underline every /sh/.</p></article>
+    <article class="page"><p class="page-number">Page 4 · Sound lab</p><div class="practice hebrew-row">סֶ &nbsp; שִׂ &nbsp; סֹ &nbsp; שֶׁ &nbsp; שֹׂ</div></article>
+    <article class="page"><p class="page-number">Page 5 · Matchy Matchy</p><div class="match"><div>ס</div><div>/s/</div><div>שׂ</div><div>/s/</div><div>שׁ</div><div>/sh/</div></div></article>
+    <article class="page"><p class="page-number">Page 6 · Read carefully</p><div class="hebrew-row">שִׂ סֶ שֹׁ סִ</div><p class="celebrate">I look at the dot before I decide the sound. ✨</p></article>
+  </div></section>
+
+  <section class="lesson" id="lesson-11"><p class="eyebrow">Lesson 11</p><h2>Tav and Kubbutz: The “OOO” Staircase</h2><div class="lesson-grid">
+    <article class="page"><p class="page-number">Page 1 · Meet Tav</p><div class="mnemonic">🦶</div><div class="hebrew-large">ת</div><p class="sound">Tav = /t/ · Tav has a “toe.”</p></article>
+    <article class="page lookalike"><p class="page-number">Page 2 · Hei, Chet, Tav</p><div class="hebrew-row">ה &nbsp; ח &nbsp; ת</div><p>Hei has an opening. Chet is closed. Tav has the extra “toe” shape.</p></article>
+    <article class="page vowel"><p class="page-number">Page 3 · Meet Kubbutz first</p><div class="hebrew-large">ֻ</div><p class="sound">Kubbutz = “ooo”</p><p>Three dots step diagonally underneath like a tiny staircase.</p><div class="hebrew-row">תֻ &nbsp; מֻ &nbsp; סֻ</div></article>
+    <article class="page"><p class="page-number">Page 4 · Sound lab</p><div class="practice hebrew-row">תֻ &nbsp; תֶ &nbsp; חֻ &nbsp; מֹ &nbsp; סִ</div></article>
+    <article class="page"><p class="page-number">Page 5 · Matchy Matchy</p><div class="match"><div>ת</div><div>/t/</div><div>ֻ</div><div>ooo</div><div>תֻ</div><div>too</div></div></article>
+    <article class="page"><p class="page-number">Page 6 · Vowel hunt</p><div class="hebrew-row">תֻ מֶ סֹ לִ חֻ</div><p>Point to Kubbutz before you read its syllable.</p><p class="celebrate">I know the three-dot “ooo” vowel. ✨</p></article>
+  </div></section>
+
+  <section class="lesson" id="lesson-12"><p class="eyebrow">Lesson 12</p><h2>Shuruk: Vav Carries “OOO”</h2><div class="lesson-grid">
+    <article class="page vowel"><p class="page-number">Page 1 · Meet Shuruk</p><div class="hebrew-large">וּ</div><p class="sound">Shuruk = “ooo”</p><p>The dot is inside Vav. This is different from Cholam above Vav.</p></article>
+    <article class="page lookalike"><p class="page-number">Page 2 · Compare</p><div class="hebrew-large">וֹ &nbsp; וּ</div><p><strong>וֹ</strong> = oh &nbsp;&nbsp; <strong>וּ</strong> = ooo</p></article>
+    <article class="page"><p class="page-number">Page 3 · Dot location matters</p><div class="hebrew-row">וּ וֹ וּ וֹ</div><p>Circle every “ooo.” Underline every “oh.”</p></article>
+    <article class="page"><p class="page-number">Page 4 · Sound lab</p><div class="practice hebrew-row">וּ &nbsp; תֻ &nbsp; וֹ &nbsp; מִ &nbsp; סֶ</div></article>
+    <article class="page"><p class="page-number">Page 5 · Matchy Matchy</p><div class="match"><div>וֹ</div><div>oh</div><div>וּ</div><div>ooo</div><div>ֻ</div><div>ooo</div></div></article>
+    <article class="page"><p class="page-number">Page 6 · Two ways to see /u/</p><div class="hebrew-row">וּ תֻ מֻ וּ</div><p class="celebrate">I can recognize Kubbutz and Shuruk. ✨</p></article>
+  </div></section>
+
+  <section class="lesson" id="lesson-13"><p class="eyebrow">Lesson 13</p><h2>Peh: The Mouth Letter</h2><div class="lesson-grid">
+    <article class="page"><p class="page-number">Page 1 · Meet Peh</p><div class="mnemonic">👄</div><div class="hebrew-large">פּ</div><p class="sound">Peh = /p/ · Peh means “mouth.”</p><p class="note">Aleph Track focuses here on the dotted /p/ form.</p></article>
+    <article class="page"><p class="page-number">Page 2 · Look closely</p><div class="trace">פּ פּ פּ</div><p>Find the dot. Say /p/.</p></article>
+    <article class="page lookalike"><p class="page-number">Page 3 · Dot detective</p><div class="hebrew-row">פּ בּ פּ ב פּ</div><p>Circle Peh. Box Bet.</p></article>
+    <article class="page"><p class="page-number">Page 4 · Sound lab</p><div class="practice hebrew-row">פֶּ &nbsp; פֹּ &nbsp; פִּ &nbsp; פֻּ</div></article>
+    <article class="page"><p class="page-number">Page 5 · Matchy Matchy</p><div class="match"><div>פֶּ</div><div>peh</div><div>פֹּ</div><div>poh</div><div>פִּ</div><div>pee</div><div>פֻּ</div><div>poo</div></div></article>
+    <article class="page"><p class="page-number">Page 6 · Read the row</p><div class="hebrew-row">פִּ פֶּ פֹּ פֻּ</div><p class="celebrate">One consonant, four vowels I already know. ✨</p></article>
+  </div></section>
+
+  <section class="lesson" id="lesson-14"><p class="eyebrow">Lesson 14</p><h2>Tzadi: Pizza Helps Us Remember</h2><div class="lesson-grid">
+    <article class="page"><p class="page-number">Page 1 · Meet Tzadi</p><div class="mnemonic">🍕</div><div class="hebrew-large">צ</div><p class="sound">Tzadi = /ts/ · Hear the sound in “pizza.”</p></article>
+    <article class="page"><p class="page-number">Page 2 · Look closely</p><div class="trace">צ צ צ צ</div><p>Trace the strong bent shape.</p></article>
+    <article class="page lookalike"><p class="page-number">Page 3 · Find Tzadi</p><div class="hebrew-row">צ ו צ נ ו צ</div><p>Circle Tzadi. Do not confuse it with the slim Vav.</p></article>
+    <article class="page"><p class="page-number">Page 4 · Sound lab</p><div class="practice hebrew-row">צֶ &nbsp; צֹ &nbsp; צִ &nbsp; צֻ</div></article>
+    <article class="page"><p class="page-number">Page 5 · Matchy Matchy</p><div class="match"><div>צ</div><div>/ts/</div><div>🍕</div><div>pizza clue</div><div>צִ</div><div>tsee</div></div></article>
+    <article class="page"><p class="page-number">Page 6 · Pizza challenge</p><div class="hebrew-row">צִ צֶ צֹ צֻ</div><p class="celebrate">I hear /ts/ and I know Tzadi. 🍕✨</p></article>
+  </div></section>
+
+  <section class="lesson" id="lesson-15"><p class="eyebrow">Lesson 15</p><h2>Qof: The Key to the Next Door</h2><div class="lesson-grid">
+    <article class="page"><p class="page-number">Page 1 · Meet Qof</p><div class="mnemonic">🔑</div><div class="hebrew-large">ק</div><p class="sound">Qof = /k/ · Think “key.”</p></article>
+    <article class="page"><p class="page-number">Page 2 · Look closely</p><div class="trace">ק ק ק ק</div><p>Trace. Notice the descending stroke.</p></article>
+    <article class="page lookalike"><p class="page-number">Page 3 · Find Qof</p><div class="hebrew-row">ק ה ק ח ק ר</div><p>Circle every Qof.</p></article>
+    <article class="page"><p class="page-number">Page 4 · Sound lab</p><div class="practice hebrew-row">קֶ &nbsp; קֹ &nbsp; קִ &nbsp; קֻ &nbsp; וּ</div></article>
+    <article class="page"><p class="page-number">Page 5 · Matchy Matchy</p><div class="match"><div>ק</div><div>/k/</div><div>🔑</div><div>key clue</div><div>קִ</div><div>kee</div></div></article>
+    <article class="page"><p class="page-number">Page 6 · Aleph Track celebration</p><div class="hebrew-row">ק צ פּ ת ס שׂ נ ג שׁ ל י ו ח ה ד ר ט מ בּ ב א ע</div><p>How many letters can you name? Go slowly from right to left.</p><p class="celebrate">I have opened the first Hebrew doorway. ✨</p></article>
+  </div></section>
+
+  <section class="card"><h2>Where We Go Next</h2><p>Aleph Track is not “finished Hebrew.” It is a strong beginning: letter recognition, careful attention to dots and shapes, and first decoding with explicitly taught vowels. Bet Track can now build more vocabulary, final forms, broader vowel patterns, and increasingly fluent reading.</p></section>
+</main>
+<footer>Ivrit HaOr · Hebrew of Light · LuminaNexus Foundation</footer>
+</body>
 </html>
